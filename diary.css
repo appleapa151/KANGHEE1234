@@ -483,28 +483,34 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
 }
 
 /* Keep the original cutout letterforms and recolor their paper for 안꾸. */
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span b {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span b,
+#stage.result-stage[data-theme="home"] #board-title span b {
   color: #234978;
   background: url("asset-diary-white-grain.png"), #f6f9fc;
   text-shadow: none;
 }
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span:first-child b:nth-child(2) {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span:first-child b:nth-child(2),
+#stage.result-stage[data-theme="home"] #board-title span:first-child b:nth-child(2) {
   color: #173b66;
   background: var(--grain), #a9c8e8;
 }
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(1) {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(1),
+#stage.result-stage[data-theme="home"] #board-title span + span b:nth-child(1) {
   color: #f7fbff;
   background: linear-gradient(#16345935, #16345935), url("asset-blue-denim.webp") center / 210px auto;
 }
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(2) {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(2),
+#stage.result-stage[data-theme="home"] #board-title span + span b:nth-child(2) {
   color: #365f96;
   background: url("asset-diary-white-grain.png"), #edf4fc;
 }
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(3) {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(3),
+#stage.result-stage[data-theme="home"] #board-title span + span b:nth-child(3) {
   color: #194878;
   background: var(--grain), #d4e5f6;
 }
-#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(4) {
+#stage:has(.wardrobe[data-color="blue"]) .diary-title span + span b:nth-child(4),
+#stage.result-stage[data-theme="home"] #board-title span + span b:nth-child(4) {
   color: #193b68;
   background: url("asset-blue-corner-gingham.webp") center / 235px auto;
   text-shadow: 1px 1px #ebf5ff, -1px -1px #ebf5ff;
@@ -621,26 +627,32 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
   transform: rotate(-13deg);
 }
 
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span b {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span b,
+#stage.result-stage[data-theme="school"] #board-title span b {
   color: #24462e;
   background: var(--grain), #cadcbd;
   text-shadow: none;
 }
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span:first-child b:nth-child(2) {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span:first-child b:nth-child(2),
+#stage.result-stage[data-theme="school"] #board-title span:first-child b:nth-child(2) {
   background: var(--grain), url("asset-mint-corner-stripe.webp") center / 220px auto;
 }
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(1) {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(1),
+#stage.result-stage[data-theme="school"] #board-title span + span b:nth-child(1) {
   color: #f0f4d9;
   background: var(--grain), #31553a;
 }
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(2) {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(2),
+#stage.result-stage[data-theme="school"] #board-title span + span b:nth-child(2) {
   background: var(--grain), url("asset-mint-corner-dot.webp") center / 250px auto;
 }
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(3) {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(3),
+#stage.result-stage[data-theme="school"] #board-title span + span b:nth-child(3) {
   color: #f9f6df;
   background: var(--grain), #52682d;
 }
-#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(4) {
+#stage:has(.wardrobe[data-color="mint"]) .diary-title span + span b:nth-child(4),
+#stage.result-stage[data-theme="school"] #board-title span + span b:nth-child(4) {
   color: #24462e;
   background: var(--grain), url("asset-mint-corner-plaid.webp") center / 255px auto;
 }
@@ -732,30 +744,36 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
   height: 86px;
 }
 
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span b {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span b,
+#stage.result-stage[data-theme="show"] #board-title span b {
   color: #a90050;
   filter: saturate(1.35);
   background: var(--grain), #ffa9d3;
   text-shadow: none;
 }
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span:first-child b:nth-child(2) {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span:first-child b:nth-child(2),
+#stage.result-stage[data-theme="show"] #board-title span:first-child b:nth-child(2) {
   color: #950045;
   background: var(--grain), url("asset-pink-corner-stripe.webp") center / 208px auto;
 }
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(1) {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(1),
+#stage.result-stage[data-theme="show"] #board-title span + span b:nth-child(1) {
   color: #fff3fa;
   background: var(--grain), #c92e77;
   filter: saturate(1.12);
 }
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(2) {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(2),
+#stage.result-stage[data-theme="show"] #board-title span + span b:nth-child(2) {
   color: #ae0051;
   background: var(--grain), url("asset-pink-corner-dot.webp") center / 220px auto;
 }
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(3) {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(3),
+#stage.result-stage[data-theme="show"] #board-title span + span b:nth-child(3) {
   color: #fff0f7;
   background: var(--grain), #ad0054;
 }
-#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(4) {
+#stage:has(.wardrobe[data-color="pink"]) .diary-title span + span b:nth-child(4),
+#stage.result-stage[data-theme="show"] #board-title span + span b:nth-child(4) {
   color: #920045;
   background: var(--grain), url("asset-pink-corner-plaid.webp") center / 230px auto;
 }
@@ -1054,4 +1072,40 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
   .entry #music.wardrobe-music {
     transition: background-color 230ms ease, color 230ms ease, border-color 230ms ease;
   }
+}
+
+/* Twinkles sit in the open space around the paper doll. */
+.doll-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.doll-sparkles i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size, 62px);
+  aspect-ratio: 1;
+  background: var(--sparkle, #dc8cab);
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  opacity: .52;
+  animation: doll-twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.doll-sparkles i:nth-child(1) { --x: 8%; --y: 10%; --size: 76px; }
+.doll-sparkles i:nth-child(2) { --x: 15%; --y: 16%; --size: 36px; --delay: -.9s; --sparkle: #4d464d; }
+.doll-sparkles i:nth-child(3) { --x: 87%; --y: 26%; --size: 60px; --delay: -1.7s; }
+.doll-sparkles i:nth-child(4) { --x: 81%; --y: 34%; --size: 38px; --delay: -.5s; --sparkle: #4d464d; }
+.doll-sparkles i:nth-child(5) { --x: 16%; --y: 70%; --size: 48px; --delay: -2.3s; --sparkle: #4d464d; }
+.doll-sparkles i:nth-child(6) { --x: 81%; --y: 78%; --size: 72px; --delay: -1.1s; }
+
+@keyframes doll-twinkle {
+  0%, 100% { opacity: .30; transform: scale(.74); }
+  50% { opacity: .82; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doll-sparkles i { animation: none; }
 }

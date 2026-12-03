@@ -12,10 +12,16 @@
 <script defer src="stage.js"></script>
 <script defer src="music.js"></script>
 <script defer src="result.js"></script>
+<script defer src="observation.js"></script>
 </head>
 <body>
 <main id="frame">
   <div id="stage" class="result-stage" inert>
+    <button class="paper-button game-control" id="music" aria-pressed="false" aria-label="BGM" title="BGM 재생"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span class="control-label" id="music-state">BGM OFF</span></span></button>
+    <audio id="bgm" data-autoplay preload="none" loop></audio>
+    <p id="music-error" role="status"></p>
+    <div class="observation-view">
+    <div id="diary-desk" class="observation-desk">
     <canvas id="journal" width="1920" height="1080" role="img" aria-label="오늘의 코디 다이어리"></canvas>
     <div class="desk-props" aria-hidden="true">
       <div class="desk-pen">
@@ -24,17 +30,33 @@
         <span class="desk-pen-grip"></span>
         <span class="desk-pen-tip"></span>
       </div>
-      <div class="desk-eraser"></div>
+
     </div>
-    <button class="paper-button game-control" id="music" aria-pressed="false" aria-label="BGM" title="BGM 재생"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span class="control-label" id="music-state">BGM OFF</span></span></button>
-    <audio id="bgm" data-autoplay preload="none" loop></audio>
-    <p id="music-error" role="status"></p>
+    <button id="open-board" class="desk-note" aria-controls="observation-board">코디 기록 <span aria-hidden="true">↗</span></button>
     <nav class="result-actions" aria-label="결과 화면 메뉴">
       <button class="paper-button" id="download" disabled>저장하기</button>
       <a class="paper-button" id="return" href="game.html">다시 코디하기</a>
       <a class="paper-button" href="index.html">홈으로</a>
     </nav>
     <p id="result-status" role="status"></p>
+    </div>
+    <section id="observation-board" class="observation-board" aria-labelledby="board-title" inert>
+      <div id="board-overview">
+        <button id="back-to-desk" class="paper-button game-control"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="control-label">책상으로</span></span></button>
+        <h1 id="board-title" class="diary-title" aria-label="My Outfit Log"><span aria-hidden="true"><b>M</b><b>y</b></span> <span aria-hidden="true"><b>O</b><b>u</b><b>t</b><b>f</b><b>i</b><b>t</b></span> <span aria-hidden="true"><b>L</b><b>o</b><b>g</b></span></h1>
+        <div id="observation-notes"></div>
+      </div>
+      <section id="observation-detail" role="dialog" aria-modal="true" aria-labelledby="observation-date" hidden>
+        <article class="observation-paper">
+          <button id="close-observation" class="paper-button" aria-label="기록 닫기">×</button>
+          <h2 id="observation-date"></h2>
+          <p id="observation-tags"></p>
+          <p id="observation-temperature"></p>
+          <dl id="observation-fields"></dl>
+        </article>
+      </section>
+    </section>
+    </div>
   </div>
   <div id="diary-loading" class="diary-loading" role="status">다이어리를 준비하고 있어요…</div>
 </main>
