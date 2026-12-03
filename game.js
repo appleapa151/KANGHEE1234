@@ -99,30 +99,6 @@ document.querySelector('#reset').addEventListener('click', () => {
   update();
 });
 
-const audio = document.querySelector('#bgm');
-const music = document.querySelector('#music');
-audio.src = OOTD.music;
-audio.volume = .5;
-for (const event of ['play', 'pause']) {
-  audio.addEventListener(event, () => {
-    music.setAttribute('aria-pressed', String(!audio.paused));
-    music.title = audio.paused ? 'BGM 재생' : 'BGM 일시정지';
-    document.querySelector('#music-state').textContent = audio.paused ? 'BGM OFF' : 'BGM ON';
-  });
-}
-music.addEventListener('click', async () => {
-  gameError.textContent = '';
-  if (!audio.paused) {
-    audio.pause();
-    return;
-  }
-  try {
-    await audio.play();
-  } catch {
-    gameError.textContent = '배경음악 파일을 재생할 수 없어요.';
-  }
-});
-
 update();
 const save = document.querySelector('#save');
 const diaryLoading = document.querySelector('#diary-loading');

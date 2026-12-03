@@ -1,4 +1,4 @@
-.entry { width: 1530px; margin: auto; padding: 42px 0 36px; display: grid; justify-items: center; gap: 20px; }
+.entry { position: relative; width: 1530px; margin: auto; padding: 42px 0 36px; display: grid; justify-items: center; gap: 20px; }
 .entry-heading { text-align: center; }
 .entry-heading h1 { font-size: 116px; letter-spacing: -.06em; margin: 0 0 .16em; -webkit-text-stroke-width: .065em; text-shadow: 0 .075em #e6a5bd; }
 .entry-heading p { margin: 9px 0 1px; font-size: 24px; }
@@ -48,5 +48,34 @@
 .item-card h2 { margin: 6px 0 18px; font-size: 42px; line-height: 1.15; }
 .item-card dl { margin: 0; }
 .item-card dd { margin: 5px 0 20px; font-size: 22px; line-height: 1.55; }
+@font-face {
+  font-family: "Memoment Kkukkukk";
+  src: url("asset-MemomentKkukkukk.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.item-card :is(#item-style, #item-material, #item-description) {
+  font-family: "Memoment Kkukkukk", sans-serif;
+  font-weight: 400;
+}
+#item-description { white-space: pre-line; }
 #item-level { color: #995378; }
 @media (prefers-reduced-motion: reduce) { .garment,.dress-up-link { transition: none; } }
+
+.entry {
+  --wardrobe-music-right: calc((1530px - 1920px / .9) / 2 + 24px);
+}
+.wardrobe-music {
+  position: absolute;
+  top: 24px;
+  right: var(--wardrobe-music-right);
+  width: 188px;
+}
+.wardrobe-music-error {
+  position: absolute;
+  top: 96px;
+  right: var(--wardrobe-music-right);
+  margin: 0;
+  font-size: 18px;
+}

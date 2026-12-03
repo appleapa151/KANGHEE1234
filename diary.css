@@ -237,8 +237,17 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
   box-shadow: 0 4px 7px #8b6b4c55;
 }
 .item-card { --item-accent: #a21b5e; }
-.item-card[data-color="blue"] { --item-accent: #2149aa; }
-.item-card[data-color="mint"] { --item-accent: #176b52; }
+.item-card[data-color="blue"] {
+  --item-accent: #2149aa;
+  border-color: #577fc4;
+}
+.item-card[data-color="mint"] {
+  --item-accent: #176b52;
+  border-color: #508b70;
+}
+.item-overlay:has(+ .item-card[data-color="blue"]) { background: #172c5988; }
+.item-overlay:has(+ .item-card[data-color="mint"]) { background: #173b2b88; }
+.item-overlay:has(+ .item-card[data-color="pink"]) { background: #47203c88; }
 .item-caption, .item-card dt, #item-level { color: var(--item-accent); }
 .gauge {
   border: 2px solid #9a5bb2;
@@ -1005,3 +1014,44 @@ button:focus-visible, .paper-button:focus-visible { outline-color: #6b282e; }
 }
 .diary-loading[hidden] { display: none; }
 .result-stage[inert] { visibility: hidden; }
+
+.entry #music.wardrobe-music {
+  --music-ink: #254784;
+  --music-fill: #f6faff;
+  --music-edge: #6583c3;
+  color: var(--music-ink);
+  background: var(--music-fill);
+  border-color: var(--music-edge);
+  box-shadow: inset 0 0 0 2px #ffffff66, 0 3px var(--music-edge);
+}
+#stage:has(.wardrobe[data-color="mint"]) .entry #music {
+  --music-ink: #245a45;
+  --music-fill: #f8fcf8;
+  --music-edge: #6a9a7f;
+}
+#stage:has(.wardrobe[data-color="pink"]) .entry #music {
+  --music-ink: #8d2351;
+  --music-fill: #fff5f9;
+  --music-edge: #c4799d;
+}
+.entry #music.wardrobe-music:hover { filter: none; }
+.entry #music.wardrobe-music:focus-visible { outline-color: var(--music-ink); }
+.entry #music.wardrobe-music[aria-pressed="true"] {
+  color: var(--music-fill);
+  background-color: var(--wardrobe-button-color, #cc175c);
+  border-color: var(--wardrobe-button-edge, #7b164b);
+}
+.entry #music.wardrobe-music .control-icon {
+  color: var(--music-fill);
+  background: var(--music-ink);
+}
+.entry #music.wardrobe-music[aria-pressed="true"] .control-icon {
+  color: var(--music-ink);
+  background: var(--music-fill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry #music.wardrobe-music {
+    transition: background-color 230ms ease, color 230ms ease, border-color 230ms ease;
+  }
+}

@@ -11,7 +11,7 @@ const OOTD = {
     {id:'1-1', name:'흰색 가나디 반팔 티셔츠', slot:'top', score:1, thumbnail:[238,512,496,460]},
     {id:'1-2', name:'회색 와이드 팬츠', slot:'bottom', score:1, thumbnail:[233,749,501,708]},
     {id:'1-3', name:'체크무늬 잠옷 바지', slot:'bottom', score:1, thumbnail:[286,756,410,680]},
-    {id:'1-4', name:'초록색 아디다스 트랙 재킷', slot:'top', score:1, thumbnail:[225,487,528,390]},
+    {id:'1-4', name:'아디다스 트레이닝 상의', slot:'top', score:1, thumbnail:[225,487,528,390]},
     {id:'1-5', name:'초록색 꽃무늬 반바지', slot:'bottom', score:1, thumbnail:[301,781,362,238]},
     {id:'2-1', name:'ARVR미디어디자인 과잠', slot:'top', score:2, thumbnail:[157,473,666,493]},
     {id:'2-2', name:'갈색 코듀로이 아우터', slot:'top', score:2, thumbnail:[211,462,549,503]},
