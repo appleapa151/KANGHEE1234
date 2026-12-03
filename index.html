@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MY OOTD 옷장을 열어 옷을 구경하고, 종이인형의 오늘 코디를 완성해요.">
+<title>MY OOTD — 옷장 구경</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="closet.css">
+<script defer src="outfits.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="closet.js"></script>
+<link rel="stylesheet" href="diary.css">
+</head>
+<body>
+<div id="frame">
+<div id="stage">
+  <div class="diary-corners" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="diary-sticker diary-sticker--burst"></span><span class="diary-sticker diary-sticker--heart"></span></div>
+  <div class="diary-layout">
+<main class="entry">
+  <header class="entry-heading">
+    <h1 class="diary-title" aria-label="MY OOTD"><span aria-hidden="true"><b>M</b><b>Y</b></span> <span aria-hidden="true"><b>O</b><b>O</b><b>T</b><b>D</b></span></h1>
+    <p>좌우로 밀어 옷장을 넘기고, 옷을 눌러 구경해요.</p>
+  </header>
+
+  <section class="wardrobe" aria-label="옷장 구경">
+    <div class="wardrobe-pages" tabindex="0" aria-label="스와이프하거나 방향키로 옷장 넘기기"></div>
+    <div class="wardrobe-door-track" hidden>
+      <button class="wardrobe-door" type="button">
+        <span class="wardrobe-door-handle" aria-hidden="true"></span>
+        <span>문을 오른쪽으로 밀어 열기 →</span>
+      </button>
+    </div>
+    <nav class="wardrobe-nav" aria-label="옷장 칸 선택">
+      <button type="button" class="wardrobe-step" data-step="-1" aria-label="이전 옷장 칸">‹</button>
+      <div class="wardrobe-tabs"></div>
+      <button type="button" class="wardrobe-step" data-step="1" aria-label="다음 옷장 칸">›</button>
+    </nav>
+  </section>
+
+  <a class="paper-button dress-up-link" href="game.html">코디하기</a>
+</main>
+
+<div class="item-overlay" hidden aria-hidden="true"></div>
+<dialog class="item-card" aria-modal="true" aria-labelledby="item-name">
+  <form method="dialog"><button class="item-close" aria-label="의상 카드 닫기" autofocus>×</button></form>
+  <div class="item-card-image"><img alt=""></div>
+  <div class="item-card-info">
+    <p class="item-caption">ITEM NAME</p>
+    <h2 id="item-name"></h2>
+    <dl>
+      <dt>STYLE</dt><dd id="item-style"></dd>
+      <dt>DRESS-UP LEVEL</dt><dd id="item-level"></dd>
+      <dt>MATERIAL</dt><dd id="item-material"></dd>
+      <dt>WHY THIS LOOK?</dt><dd id="item-description"></dd>
+    </dl>
+  </div>
+</dialog>
+  </div>
+</div>
+</div>
+</body>
+</html>

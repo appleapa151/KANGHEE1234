@@ -1,0 +1,52 @@
+.entry { width: 1530px; margin: auto; padding: 42px 0 36px; display: grid; justify-items: center; gap: 20px; }
+.entry-heading { text-align: center; }
+.entry-heading h1 { font-size: 116px; letter-spacing: -.06em; margin: 0 0 .16em; -webkit-text-stroke-width: .065em; text-shadow: 0 .075em #e6a5bd; }
+.entry-heading p { margin: 9px 0 1px; font-size: 24px; }
+.wardrobe { width: 100%; padding: 22px; border: 3px solid #b76c90; border-radius: 28px 28px 16px 16px; background: linear-gradient(#f6bfce, #ec97b7); box-shadow: inset 0 0 0 4px #ffecdf, 0 7px #a95780, 0 15px 28px #86527536; }
+.wardrobe-pages { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; border-radius: 13px; background: #b57892; overscroll-behavior-x: contain; user-select: none; }
+.wardrobe-pages::-webkit-scrollbar { display: none; }
+.wardrobe-pages.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.wardrobe-page { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: 1fr 3.1fr; grid-template-rows: 102px 370px 114px; gap: 14px; padding: 10px; background: #e7b2cc; }
+.wardrobe-page:nth-child(2) { background: #cfb4df; }
+.wardrobe-page:nth-child(3) { background: #e7a8c4; }
+.compartment { border-radius: 8px; min-width: 0; overflow: hidden; background: linear-gradient(#b6859e38,transparent 40%), url("asset-room.png") center top / 145%; box-shadow: inset 0 4px 9px #82537250, 0 3px #a36c8e; }
+.folds, .accessories, .lower-shelf, .hat-shelf { display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding: 8px; }
+.folds span { width: 75%; height: 12px; border-radius: 8px; background: #eac78c; box-shadow: 0 -11px #c5a6dc, 0 -22px #e39dbb, 0 -33px #f6dbca; }
+.hat-shelf { align-items: center; flex-direction: column; }
+.hat-shelf span { width: 55%; height: 38px; border-radius: 55% 55% 7px 7px; border-bottom: 9px solid #af7da8; background: #d6b7e6; box-shadow: 0 4px #a16c93; }
+.hat-shelf i { width: 65%; height: 17px; border-radius: 10px; background: #ebb0c7; box-shadow: 0 8px #d4b7ea, 0 16px #f1cf9f; }
+.box { display: block; width: 23%; max-width: 115px; height: 34px; background: #d6b7e6; border-radius: 3px; border-top: 7px solid #b38ec6; box-shadow: 0 4px #9f719530; }
+.box:nth-child(2n) { background: #f4c0ce; border-color: #d68ba7; height: 42px; }
+.box::after { content: ""; display: block; margin: 6px auto; width: 35%; height: 8px; border-radius: 2px; background: #fff2df; }
+.hanging { position: relative; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: center; padding: 24px 5px 5px; gap: 3px; }
+.hanging::before { content: ""; position: absolute; left: 4%; right: 4%; top: 20px; height: 8px; border-radius: 9px; background: #a57484; box-shadow: inset 0 2px #f5d0c4; }
+.garment { min-width: 0; align-self: stretch; border: 0; background: transparent; display: grid; grid-template-rows: 30px minmax(0,1fr); justify-items: center; padding: 0; border-radius: 12px; transition: transform 150ms; }
+.garment:hover, .garment:focus-visible { background: #fff8; transform: translateY(-3px); }
+.garment img { width: auto; height: auto; max-width: 100%; max-height: min(100%, 270px); min-height: 0; align-self: center; object-fit: contain; filter: drop-shadow(0 4px 3px #6e3c5b44); pointer-events: none; }
+.hook { width: 21px; height: 21px; border: 4px solid #bd8f98; border-bottom-color: transparent; border-radius: 50%; transform: rotate(-22deg); pointer-events: none; }
+.drawer { display: grid; place-items: center; background: #f4c8d6; box-shadow: inset 0 0 0 6px #e4a2bd, 0 3px #a36c8e; }
+.drawer span { width: 34%; height: 12px; border-radius: 12px; background: #b57599; box-shadow: inset 0 3px #ffe7e0; }
+.bag { width: 19%; max-width: 75px; height: 32px; border-radius: 8px 8px 4px 4px; background: #a983c0; position: relative; }
+.bag::before { content: ""; position: absolute; left: 28%; right: 28%; height: 17px; top: -13px; border: 4px solid #a983c0; border-radius: 40% 40% 0 0; }
+.shoes { width: 21%; max-width: 74px; height: 17px; border-radius: 60% 23% 6px 6px; background: #e38eae; border-bottom: 5px solid #f6dcca; transform: skewX(-13deg); }
+.wardrobe-nav,.wardrobe-tabs { display: flex; justify-content: center; gap: 8px; align-items: center; }
+.wardrobe-nav { margin-top: 12px; }
+.wardrobe-nav button { min-height: 38px; min-width: 38px; border: 2px solid #b8799d; border-radius: 12px; background: #fff1e5; padding: 4px 12px; box-shadow: 0 2px #b8799d; }
+.wardrobe-nav button[aria-pressed="true"] { background: #e5c8f0; }
+.wardrobe-nav button:disabled { opacity: .48; cursor: default; }
+.wardrobe-step { font-size: 1.3rem; line-height: 1; }
+.dress-up-link { width: 238px; height: 72px; margin-top: 5px; font-size: 28px; }
+.item-overlay { position: absolute; inset: 0; background: #37243f75; }
+.item-card { border: 3px solid #b76c90; border-radius: 23px; margin: auto; padding: 60px; position: absolute; inset: 0; width: 1050px; height: 750px; max-width: none; max-height: none; overflow: hidden; background: #fff1e5 url("asset-room.png") top center / 150%; color: inherit; box-shadow: inset 0 0 0 6px #efbfd5, 0 14px 50px #5c2d5d77; }
+.item-card[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1fr); gap: 48px; align-items: stretch; }
+.item-card-info { align-self: center; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-right: 12px; }
+.item-card form { position: absolute; right: 11px; top: 11px; }
+.item-close { width: 36px; height: 36px; line-height: 1; border-radius: 8px; border: 2px solid #c181a3; background: #ffe3eb; font-size: 1.3rem; }
+.item-card-image { display: grid; place-items: center; padding: 18px; height: 100%; min-height: 190px; border-radius: 7px; background: #ebd7f4; border: 3px solid #fff5e8; box-shadow: 0 4px 7px #b88aac55; transform: rotate(-2deg); }
+.item-card-image img { max-width: 100%; max-height: 440px; object-fit: contain; }
+.item-caption,.item-card dt { margin: 0; color: #814568; font-size: 18px; letter-spacing: .05em; }
+.item-card h2 { margin: 6px 0 18px; font-size: 42px; line-height: 1.15; }
+.item-card dl { margin: 0; }
+.item-card dd { margin: 5px 0 20px; font-size: 22px; line-height: 1.55; }
+#item-level { color: #995378; }
+@media (prefers-reduced-motion: reduce) { .garment,.dress-up-link { transition: none; } }

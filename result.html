@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY OOTD — 오늘의 코디 다이어리</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diary.css">
+<link rel="stylesheet" href="result.css">
+<script defer src="outfits.js"></script>
+<script defer src="outfit-state.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="result.js"></script>
+</head>
+<body>
+<main id="frame">
+  <div id="stage" class="result-stage" inert>
+    <canvas id="journal" width="1920" height="1080" role="img" aria-label="오늘의 코디 다이어리"></canvas>
+    <nav class="result-actions" aria-label="결과 화면 메뉴">
+      <button class="paper-button" id="download" disabled>저장하기</button>
+      <a class="paper-button" id="return" href="game.html">다시 코디하기</a>
+      <a class="paper-button" href="index.html">홈으로</a>
+    </nav>
+    <p id="result-status" role="status"></p>
+  </div>
+  <div id="diary-loading" class="diary-loading" role="status">다이어리를 준비하고 있어요…</div>
+</main>
+</body>
+</html>

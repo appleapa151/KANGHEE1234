@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="종이인형에 색연필, 수채화, 실사 의상을 입히고 나만의 코디를 저장해요.">
+<title>MY OOTD — 종이인형 옷입히기</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="outfits.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="outfit-state.js"></script>
+<script defer src="game.js"></script>
+<link rel="stylesheet" href="diary.css">
+</head>
+<body>
+<main id="frame" aria-label="MY OOTD 종이인형 옷입히기">
+  <div id="stage" class="dress-up-stage">
+  <div class="diary-corners" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="diary-sticker diary-sticker--burst"></span><span class="diary-sticker diary-sticker--heart"></span></div>
+  <div class="diary-layout">
+    <header class="title">
+      <h1 class="diary-title" aria-label="MY OOTD"><span aria-hidden="true"><b>M</b><b>Y</b></span> <span aria-hidden="true"><b>O</b><b>O</b><b>T</b><b>D</b></span></h1>
+    </header>
+    <div class="doll" aria-label="현재 코디">
+      <img src="asset-doll.png" alt="검은 단발머리 종이인형" width="970" height="1621">
+      <img id="bottom" alt="" hidden>
+      <img id="top" alt="" hidden>
+    </div>
+    <div class="gauge" aria-live="polite">
+      <span>꾸밈농도</span>
+      <span class="stars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <output id="score" aria-label="꾸밈농도 합산 점수">0점</output>
+    </div>
+    <section class="closet" aria-label="옷장">
+      <div class="felt-ribbon" aria-hidden="true"><i></i><span></span></div>
+      <div class="felt-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="controls">
+        <a class="paper-button game-control" href="index.html" aria-label="홈" title="홈"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></span></a>
+        <button class="paper-button game-control" id="music" aria-pressed="false" aria-label="BGM" title="BGM 재생"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span class="control-label" id="music-state">BGM OFF</span></span></button>
+        <button class="paper-button game-control" id="save" aria-label="코디 저장" title="코디 저장"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.7a5 5 0 0 0-7.1 0L12 7.4l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.2a5 5 0 0 0 0-7.1Z"/></svg><span class="control-label">코디 저장</span></span></button>
+        <button class="paper-button game-control" id="reset" aria-label="초기화" title="초기화"><span class="control-content"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></svg><span class="control-label">초기화</span></span></button>
+      </div>
+      <div id="shelves"></div>
+      <div class="felt-footer" aria-hidden="true"><span></span></div>
+    </section>
+    <p id="game-error" role="alert"></p>
+    <audio id="bgm" src="asset-bgm.mp3" preload="none" loop></audio>
+  </div>
+  </div>
+  <div id="diary-loading" class="diary-loading" role="status" hidden>다이어리를 준비하고 있어요…</div>
+</main>
+</body>
+</html>
