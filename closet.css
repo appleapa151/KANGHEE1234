@@ -1,7 +1,10 @@
 .entry { position: relative; width: 1530px; margin: auto; padding: 42px 0 36px; display: grid; justify-items: center; gap: 20px; }
 .entry-heading { text-align: center; }
 .entry-heading h1 { font-size: 116px; letter-spacing: -.06em; margin: 0 0 .16em; -webkit-text-stroke-width: .065em; text-shadow: 0 .075em #e6a5bd; }
-.entry-heading p { margin: 9px 0 1px; font-size: 24px; }
+.entry-heading p {
+  margin: 9px 0 1px;
+  font: 400 24px "Memoment Kkukkukk", sans-serif;
+}
 .wardrobe { width: 100%; padding: 22px; border: 3px solid #b76c90; border-radius: 28px 28px 16px 16px; background: linear-gradient(#f6bfce, #ec97b7); box-shadow: inset 0 0 0 4px #ffecdf, 0 7px #a95780, 0 15px 28px #86527536; }
 .wardrobe-pages { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; border-radius: 13px; background: #b57892; overscroll-behavior-x: contain; user-select: none; }
 .wardrobe-pages::-webkit-scrollbar { display: none; }

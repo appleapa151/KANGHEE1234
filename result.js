@@ -52,9 +52,9 @@ function rect(x, y, w, h, radius, fill, stroke) {
     ctx.stroke();
   }
 }
-function text(value, x, y, size, color = theme.ink, font = 'WILDgag Bold', maxWidth) {
+function text(value, x, y, size, color = theme.ink, font = 'WILDgag Bold', maxWidth, weight = 900) {
   ctx.fillStyle = color;
-  ctx.font = '900 ' + size + 'px "' + font + '", sans-serif';
+  ctx.font = weight + ' ' + size + 'px "' + font + '", sans-serif';
   if (maxWidth) ctx.fillText(value, x, y, maxWidth);
   else ctx.fillText(value, x, y);
 }
@@ -100,6 +100,7 @@ async function render() {
     key === 'school' ? Promise.all(['diary-school-campus.webp', 'diary-school-path.webp', 'diary-school-cat.webp'].map(image)) : null,
     key === 'show' ? Promise.all(['diary-show-runway.webp', 'diary-show-sunglasses.webp'].map(image)) : null,
     document.fonts.load('900 30px "WILDgag Bold"'),
+    document.fonts.load('400 22px "Memoment Kkukkukk"', theme.mood + ' 선택 안 함'),
     document.fonts.load('900 92px "HS Jiptokki Round"')
   ]);
 
@@ -205,12 +206,22 @@ async function render() {
   text('STYLE LEVEL', 478, 411, 22);
   text('★'.repeat(stars) + '☆'.repeat(5 - stars), 478, 452, 27, theme.mark);
   text('상의', 478, 492, 17);
-  text(selectedTop?.name ?? '선택 안 함', 478, 524, 16, '#392e3a', 'WILDgag Bold', 173);
+  text(selectedTop?.name ?? '선택 안 함', 478, 524, 16, '#392e3a',
+    'Memoment Kkukkukk', 173, 400);
   text('하의', 478, 566, 17);
-  text(bottom?.name ?? '선택 안 함', 478, 598, 16, '#392e3a', 'WILDgag Bold', 173);
+  text(bottom?.name ?? '선택 안 함', 478, 598, 16, '#392e3a',
+    'Memoment Kkukkukk', 173, 400);
 
-  paper(107, 834, 428, 55, -2, bedding ? '#eaf4ff' : '#fff9e9');
-  text(theme.mood, 131, 866, 22);
+  ctx.save();
+  ctx.translate(107, 834);
+  ctx.rotate(-2 * Math.PI / 180);
+  paper(0, 0, 428, 55, 0, bedding ? '#eaf4ff' : '#fff9e9');
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = theme.ink;
+  ctx.font = '400 22px "Memoment Kkukkukk", sans-serif';
+  ctx.fillText(theme.mood, 214, 27.5, 380);
+  ctx.restore();
   const spots = [[462, 274, -12, 58], [565, 328, 11, 62], [478, 768, -9, 64], [590, 816, 10, 62]];
   photoStickers.forEach((photo, i) => {
     const showSpots = [[462, 274, 0, 67], [565, 328, 11, 62], [478, 768, 0, 91], [590, 816, 10, 72]];
