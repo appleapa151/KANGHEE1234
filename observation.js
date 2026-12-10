@@ -3,7 +3,11 @@
 {
   const records = [
     {
-      date: '10월 20일', weather: 'partly', weatherLabel: '해와 구름', temperature: '12.6°C / 20.8°C',
+      date: '10월 20일',
+      photos: [
+        ['asset-log-oct20-shirt.webp', '흰색 강아지 반팔 티셔츠'],
+        ['asset-log-oct20-hoodie.webp', '남색 후드집업'],
+      ], weather: 'partly', weatherLabel: '해와 구름', temperature: '12.6°C / 20.8°C',
       tags: '#새벽이동 #시험기간 #보온성 #등교시러',
       fields: [
         ['주요 일정', '새벽 6시 출발, 아침 수업, 저녁 전 귀가'], ['이동', '서울에서 천안으로 이동'],
@@ -13,7 +17,11 @@
       ],
     },
     {
-      date: '10월 21일', weather: 'rain', weatherLabel: '비', temperature: '4.8°C / 17.4°C',
+      date: '10월 21일',
+      photos: [
+        ['asset-log-oct21-jacket.webp', '초록색 과잠'],
+        ['asset-log-oct21-pants.webp', '회색 와이드 스웨트팬츠'],
+      ], weather: 'rain', weatherLabel: '비', temperature: '4.8°C / 17.4°C',
       tags: '#시험기간 #비 #강풍 #짧은수업 #그저 눈에 보이는 걸 입어',
       fields: [
         ['주요 일정', '수업 1개, 왕복 약 2시간 이동'], ['날씨', '아침부터 비, 강한 바람'],
@@ -22,7 +30,11 @@
       ],
     },
     {
-      date: '10월 22일', weather: 'moon', weatherLabel: '달', temperature: '5°C / 15°C',
+      date: '10월 22일',
+      photos: [
+        ['asset-log-oct22-jacket.webp', '카멜 코듀로이 재킷'],
+        ['asset-log-oct22-pants.webp', '검정 부츠컷 바지'],
+      ], weather: 'moon', weatherLabel: '달', temperature: '5°C / 15°C',
       tags: '#새벽이동 #시험기간 #보온성 #등교시러',
       fields: [
         ['주요 일정', '시험 응시 후 저녁 두정동 야시장 방문'], ['상의', '뉴발란스 검정 반팔 티셔츠'],
@@ -31,7 +43,8 @@
       ],
     },
     {
-      date: '10월 25일', weather: 'sun', weatherLabel: '해', temperature: '13°C / 22°C',
+      date: '10월 25일',
+      photos: [['asset-log-oct25-collage.webp', '검정 가죽 재킷과 반바지']], weather: 'sun', weatherLabel: '해', temperature: '13°C / 22°C',
       tags: '#쇼핑 #시험끝 #가을여자',
       fields: [
         ['주요 일정', '친구들과 만나 오랜만에 쇼핑'], ['상의', '흰색 이너 긴팔 티셔츠'],
@@ -40,7 +53,8 @@
       ],
     },
     {
-      date: '10월 29일', weather: 'rain', weatherLabel: '비', temperature: '3°C / 13°C',
+      date: '10월 29일',
+      photos: [['asset-log-oct29-collage.webp', '초록색 아디다스 상의와 파란 NY 모자']], weather: 'rain', weatherLabel: '비', temperature: '3°C / 13°C',
       tags: '#추위비와 #1교시',
       fields: [
         ['주요 일정', '수업 끝나고 민서와 다이소 구경'], ['상의', '초록색 아디다스 츄리닝'],
@@ -62,6 +76,7 @@
   const paper = detail.querySelector('.observation-paper');
   const closeDetail = document.querySelector('#close-observation');
   const fields = document.querySelector('#observation-fields');
+  const photos = document.querySelector('#observation-photos');
   let activeNote;
 
   function showBoard(open) {
@@ -89,6 +104,13 @@
       term.textContent = label;
       description.textContent = value;
       return [term, description];
+    }));
+    photos.hidden = !record.photos;
+    photos.replaceChildren(...(record.photos ?? []).map(([src, alt]) => {
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = alt;
+      return image;
     }));
     const noteBox = note.getBoundingClientRect();
     const boardBox = board.getBoundingClientRect();

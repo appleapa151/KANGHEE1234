@@ -314,3 +314,57 @@
 #stage.result-stage[data-theme="show"] #board-title span + span b:nth-child(1) {
   filter: none;
 }
+
+.observation-paper:has(#observation-photos:not([hidden])) {
+  overflow: visible;
+  padding-right: 240px;
+}
+#observation-photos:not([hidden]) {
+  position: absolute;
+  top: 15%;
+  right: -17%;
+  width: 46%;
+  height: 80%;
+  pointer-events: none;
+}
+#observation-photos img {
+  position: absolute;
+  width: 82%;
+  height: 58%;
+  object-fit: contain;
+}
+#observation-photos img:first-child { top: 0; left: 0; }
+#observation-photos img:last-child { bottom: 0; right: 0; width: 88%; }
+
+
+#observation-photos img[src$="log-oct22-jacket.webp"] {
+  transform: rotate(-9deg);
+}
+#observation-photos img[src$="log-oct22-pants.webp"] {
+  right: -5%;
+  bottom: 2%;
+  transform: rotate(11deg);
+}
+
+#observation-photos img:is([src$="log-oct20-shirt.webp"], [src$="log-oct21-jacket.webp"]) {
+  transform: rotate(-6deg);
+}
+#observation-photos img:is([src$="log-oct20-hoodie.webp"], [src$="log-oct21-pants.webp"]) {
+  transform: rotate(6deg);
+}
+
+#observation-photos:has(img:only-child) {
+  right: -7%;
+}
+#observation-photos img:only-child {
+  width: 100%;
+  height: 100%;
+  object-position: right center;
+}
+
+#observation-photos:has(img[src$="log-oct25-collage.webp"]) {
+  top: 19%;
+  right: -5%;
+  width: 41%;
+  height: 71%;
+}
